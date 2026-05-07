@@ -1,20 +1,12 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import Home from '../views/Home.vue'
-import ProductList from '../views/ProductList.vue'
-import ProductDetail from '../views/ProductDetail.vue'
-import Compare from '../views/Compare.vue'
+import Chat from '../views/Chat.vue'
 
 const routes = [
-  { path: '/', component: Home },
-  { path: '/products', component: ProductList },
-  { path: '/product/:id', component: ProductDetail },
-  { path: '/compare', component: Compare },
+  { path: '/', component: Chat },
+  { path: '/:pathMatch(.*)*', redirect: '/' },
 ]
 
 export default createRouter({
   history: createWebHashHistory(),
   routes,
-  scrollBehavior() {
-    return { top: 0 }
-  },
 })
